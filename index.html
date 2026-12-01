@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mister Crust — Wood-Fired Pizzas, Smoky Grill & Fresh Bakery | Gojra</title>
+<meta name="description" content="Mister Crust Gojra — Wood-fired pizzas, smoky grill platters, artisan bread. Order on WhatsApp, fast delivery.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-logo-wrap">
+        <img id="siteLogo" src="logo.jpg" alt="Mister Crust logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex'">
+        <span id="logoFallback" class="logo-fallback" style="display:none" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28"><path fill="#ff8a00" d="M32 6c4 6 8 8 8 14a8 8 0 1 1-16 0c0-3 2-5 3-7 1 2 3 3 3 3 0-4 0-7 2-10z"/><path fill="#ffb347" d="M10 28l22-10 22 10-8 22H18z" opacity=".9"/></svg>
+        </span>
+      </span>
+      <span class="brand-text"><strong>MISTER <span>CRUST</span></strong><small>Wood-Fired • Grill • Bakery</small></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#order">Order</a><a href="#location">Location</a><a href="#reviews">Reviews</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm hide-mobile" id="callBtn" href="tel:+923001234567">Call</a>
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">🛒 <span>Cart</span> <b id="cartCount">0</b></button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-head"><div class="drawer-brand"><img src="logo.jpg" alt="" onerror="this.style.display='none'"><div><strong>Mister Crust</strong><span>Gojra • Fresh & Fiery</span></div></div><button class="icon-btn" id="drawerClose">✕</button></div>
+  <nav class="drawer-nav">
+    <a href="#home">🏠 Home</a><a href="#menu">🍕 Menu</a><a href="#deals">🔥 Deals & Offers</a><a href="#order">🛒 Order Now</a><a href="#location">📍 Location & Hours</a><a href="#menu-card">📋 Menu Card</a><a href="#updates">📢 Updates</a><a href="#reviews">⭐ Reviews</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-primary btn-block" href="#order">Order Now →</a>
+    <a class="btn btn-outline btn-block" id="drawerWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Par Order</a>
+    <p id="drawerHours">Open Today • 12:00 PM – 11:00 PM</p>
+  </div>
+</aside>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="hero.jpg" alt="Wood-fired pizza, smoky grill and fresh bread at Mister Crust" fetchpriority="high" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=80&auto=format&fit=crop'"><div class="hero-overlay"></div></div>
+  <div class="container hero-content">
+    <span class="eyebrow">🔥 GOJRA • WOOD-FIRED • FRESH DAILY</span>
+    <h1>Crust Jo <em>Crunch</em> Kare,<br>Flavour Jo <em>Yaad</em> Rahe.</h1>
+    <p>Hand-stretched pizzas, slow-fire grill aur artisan bread — roz fresh dough, real mozzarella aur 450°C wood-fired oven par.</p>
+    <div class="hero-cta">
+      <a href="#order" class="btn btn-primary btn-lg">Order Now →</a>
+      <a href="#menu" class="btn btn-white btn-lg">Explore Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>4.9 ★</strong><span>1,200+ Reviews</span></div>
+      <div><strong>25-35 min</strong><span>Fast Delivery</span></div>
+      <div><strong>450°C</strong><span>Wood-Fired Oven</span></div>
+    </div>
+  </div>
+  <a href="#menu" class="scroll-hint">Scroll ↓</a>
+</section>
+
+<!-- ============ SWIPEABLE TABS (mobile + desktop) ============ -->
+<div class="swipe-tabs-wrap" id="swipeTabsWrap">
+  <div class="container"><div class="swipe-tabs" id="swipeTabs" role="tablist" aria-label="Quick sections">
+    <button data-target="#menu" class="active">🍕 Menu</button><button data-target="#deals">🔥 Deals</button><button data-target="#order">🛒 Order</button><button data-target="#location">📍 Location</button><button data-target="#menu-card">📋 Menu Card</button><button data-target="#updates">📢 Updates</button><button data-target="#reviews">⭐ Reviews</button>
+  </div></div>
+</div>
+
+<!-- ============ MENU ============ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">OUR MENU</span><h2>Jo Dil Chahe,<br><span class="amber">Wohi Order Karo.</span></h2></div><p>Category choose karo, item add karo — bill live neechay banta jayega.</p></div>
+
+    <div class="cat-chips" id="categoryChips" role="tablist" aria-label="Menu categories"></div>
+
+    <div class="menu-search-row">
+      <input type="search" id="menuSearch" placeholder="Search — pizza, grill, bread..." aria-label="Search menu">
+      <select id="sortSelect" aria-label="Sort menu"><option value="featured">Featured</option><option value="price-low">Price: Low → High</option><option value="price-high">Price: High → Low</option><option value="name">Name A–Z</option></select>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="empty" id="menuEmpty" hidden>Koi item nahi mila. Doosri category try karo.</p>
+  </div>
+</section>
+
+<!-- ============ DEALS ============ -->
+<section class="section section-dark" id="deals">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">DEALS & OFFERS</span><h2>Combo Deals — <span class="amber">Zyada Khana, Kam Bill.</span></h2></div><p>Family ya friends ke liye ready combos. Ek click par deal cart me add ho jati hai.</p></div>
+    <div class="deals-grid" id="dealsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER / CART / WHATSAPP BILL ============ -->
+<section class="section" id="order">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">ORDER NOW</span><h2>Apna Bill <span class="amber">Live Dekho.</span></h2></div><p>Quantity + / − se badlo. Bill automatic banta hai. Phir ek click par WhatsApp par bhejo.</p></div>
+
+    <div class="order-layout">
+      <div class="cart-card">
+        <div class="cart-head"><h3>🛒 Your Order</h3><button class="text-btn" id="clearCart">Clear All</button></div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="bill-box" id="billBox">
+          <div class="bill-row"><span>Subtotal</span><b id="billSubtotal">Rs 0</b></div>
+          <div class="bill-row"><span>Delivery Fee <small id="deliveryNote"></small></span><b id="billDelivery">Rs 0</b></div>
+          <div class="bill-row total"><span>Total Bill</span><b id="billTotal">Rs 0</b></div>
+          <div class="bill-validation" id="billValidation"></div>
+          <div class="progress"><div id="minProgress"></div></div>
+          <p class="muted small" id="minMaxText"></p>
+        </div>
+      </div>
+
+      <form class="checkout-card" id="checkoutForm" novalidate>
+        <h3>Delivery Details</h3>
+        <label>Full Name *<input required id="custName" type="text" placeholder="Apna naam" autocomplete="name"></label>
+        <label>Phone Number *<input required id="custPhone" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel"></label>
+        <label>Delivery Address *<textarea required id="custAddress" rows="2" placeholder="Ghar / Office address, street, area"></textarea></label>
+        <div class="two-col">
+          <label>Order Type<select id="orderType"><option value="Delivery">Delivery</option><option value="Takeaway">Takeaway</option><option value="Dine-In">Dine-In</option></select></label>
+          <label>Payment<select id="paymentMethod"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select></label>
+        </div>
+        <label>Note (optional)<input id="custNote" type="text" placeholder="e.g. Less spicy, extra cheese"></label>
+        <button type="button" class="btn btn-whatsapp btn-block btn-lg" id="whatsappOrderBtn">💬 Order on WhatsApp — Send Full Bill</button>
+        <p class="muted small center">Button dabate hi WhatsApp khulega — bill pehle se likha hoga. Kuch type karne ki zaroorat nahi.</p>
+        <button type="button" class="btn btn-outline btn-block" id="copyBillBtn">📋 Copy Bill Text</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="section section-dark" id="location">
+  <div class="container location-grid">
+    <div>
+      <span class="kicker">LOCATION & DELIVERY</span>
+      <h2>Hum Yahan <span class="amber">Milenge.</span></h2>
+      <p class="lead" id="addressText"></p>
+      <ul class="info-list">
+        <li><strong>📍 Address:</strong> <span id="addressLine"></span></li>
+        <li><strong>🚚 Delivery Radius:</strong> <span id="radiusText"></span></li>
+        <li><strong>🧾 Min Order:</strong> <span id="minOrderText"></span> &nbsp;•&nbsp; <strong>Max:</strong> <span id="maxOrderText"></span></li>
+        <li><strong>🛵 Delivery Fee:</strong> <span id="feeText"></span></li>
+      </ul>
+      <div class="btn-row"><a class="btn btn-primary" id="mapsBtn" href="#" target="_blank" rel="noopener">📍 Open in Google Maps</a><a class="btn btn-outline" href="#order">Order Now</a></div>
+    </div>
+    <div class="hours-card">
+      <h3>🕒 Opening Hours</h3>
+      <div id="hoursList"></div>
+      <p class="open-badge" id="openBadge"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU CARD ============ -->
+<section class="section" id="menu-card">
+  <div class="container center">
+    <span class="kicker">MENU CARD</span><h2>Full Menu <span class="amber">Ek Nazar Me.</span></h2><p class="muted">Menu card ko zoom karke dekho ya download karo.</p>
+    <div class="menu-card-frame"><img id="menuCardImg" src="hero.jpg" alt="Mister Crust full menu card"><button class="btn btn-white" id="menuCardZoom">🔍 Zoom</button></div>
+  </div>
+</section>
+
+<!-- ============ UPDATES ============ -->
+<section class="section section-dark" id="updates">
+  <div class="container"><div class="section-head"><div><span class="kicker">UPDATES</span><h2>Fresh <span class="amber">News & Offers.</span></h2></div><p>Naye items, offers aur restaurant ki khabrein.</p></div><div class="updates-grid" id="updatesGrid"></div></div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews">
+  <div class="container reviews-layout">
+    <div>
+      <span class="kicker">REVIEWS</span><h2>Log Kya <span class="amber">Kehte Hain.</span></h2>
+      <div class="rating-summary"><strong id="avgRating">4.9</strong><div><div class="stars" id="avgStars">★★★★★</div><span id="reviewCountText"></span></div></div>
+      <div id="reviewsList" class="reviews-list"></div>
+    </div>
+    <form class="review-form" id="reviewForm" novalidate>
+      <h3>Apna Review Likho</h3><p class="muted small">Review pehle owner ko jayega. Approve hone ke baad yahan show hoga.</p>
+      <label>Your Name *<input required id="revName" type="text" placeholder="Apna naam"></label>
+      <label>Rating *<select id="revRating"><option value="5">★★★★★ — 5 Excellent</option><option value="4">★★★★ — 4 Very Good</option><option value="3">★★★ — 3 Good</option><option value="2">★★ — 2 Okay</option><option value="1">★ — 1 Poor</option></select></label>
+      <label>Review *<textarea required id="revText" rows="4" placeholder="Pizza kaisa laga? Delivery kaisi thi?"></textarea></label>
+      <button class="btn btn-primary btn-block" type="submit">Submit Review →</button><p class="form-msg" id="reviewMsg"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="footer-brand"><img src="logo.jpg" alt="" onerror="this.style.display='none'"><div><strong>MISTER CRUST</strong><span>Wood-Fired • Grill • Bakery</span></div></div><p>Fresh dough, real cheese, slow fire. Gojra ka apna fiery taste.</p></div>
+    <div><h4>Quick Links</h4><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#order">Order</a><a href="#reviews">Reviews</a></div>
+    <div><h4>Contact</h4><p id="footerAddress"></p><p><a id="footerWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp: Order Karo</a></p><p id="footerHours"></p></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> Mister Crust. All rights reserved.</span><button class="admin-link" id="adminLoginLink">Admin Login</button></div>
+</footer>
+
+<!-- ============ FLOATING CART (mobile) ============ -->
+<button class="floating-cart" id="floatingCart">🛒 View Cart • <b id="floatingTotal">Rs 0</b> • <span id="floatingCount">0 items</span></button>
+
+<!-- ============ ADMIN LOGIN MODAL ============ -->
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-backdrop" data-close-login></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close-login>✕</button>
+    <h3>Owner Login</h3><p class="muted small">Sirf owner ke liye. Supabase Auth (Email + Password).</p>
+    <form id="loginForm"><label>Email<input required id="loginEmail" type="email" placeholder="owner@mister crust.com" autocomplete="email"></label><label>Password<input required id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password"></label><button class="btn btn-primary btn-block" type="submit">Login to Dashboard →</button><p class="form-msg" id="loginMsg"></p></form>
+    <p class="muted tiny">Demo mode (Supabase connect nahi hai) me test login: <b>owner@test.com / admin123</b></p>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div class="admin-shell" id="adminShell" hidden>
+  <div class="admin-topbar"><div><strong>👑 Mister Crust — Owner Dashboard</strong><span id="adminEmailLabel"></span></div><div><button class="btn btn-ghost btn-sm" id="adminViewSite">View Site</button><button class="btn btn-outline btn-sm" id="adminLogout">Logout</button></div></div>
+  <div class="admin-body">
+    <nav class="admin-tabs" id="adminTabs">
+      <button data-tab="menu" class="active">🍕 Menu Items</button><button data-tab="categories">🗂 Categories</button><button data-tab="deals">🔥 Deals</button><button data-tab="menu-card">📋 Menu Card</button><button data-tab="updates">📢 Updates</button><button data-tab="reviews">⭐ Reviews</button><button data-tab="settings">⚙️ Store & Delivery</button>
+    </nav>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden><button id="lightboxClose">✕ Close</button><img id="lightboxImg" src="" alt=""></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
